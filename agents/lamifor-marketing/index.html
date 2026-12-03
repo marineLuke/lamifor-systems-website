@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lamifor Marketing — MCT LinkedIn drafts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #102033;
+        --muted: #5a6b7d;
+        --paper: #f3f6f8;
+        --card: #ffffff;
+        --line: #d5dee7;
+        --sea: #1f6f8b;
+        --sea-deep: #0b1f33;
+        --amber: #c9852c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "IBM Plex Sans", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(31, 111, 139, 0.14), transparent 36%),
+          linear-gradient(180deg, #e8eef3 0%, var(--paper) 42%, #eef3f6 100%);
+        min-height: 100vh;
+      }
+
+      main {
+        width: min(980px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 2.5rem 0 4rem;
+      }
+
+      .hero {
+        display: grid;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+
+      .eyebrow {
+        color: var(--sea);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "IBM Plex Serif", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.1;
+        color: var(--sea-deep);
+      }
+
+      .lede {
+        margin: 0;
+        max-width: 42rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        margin-top: 0.5rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .meta strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .posts {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      article {
+        background: color-mix(in srgb, var(--card) 92%, transparent);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.25rem 1.35rem 1.4rem;
+        box-shadow: 0 10px 30px rgba(16, 32, 51, 0.05);
+      }
+
+      article header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.85rem;
+      }
+
+      article h2 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .date {
+        color: var(--amber);
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .body {
+        white-space: pre-wrap;
+        background: #f7fafc;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.9rem;
+      }
+
+      button,
+      a.button {
+        appearance: none;
+        border: 1px solid var(--sea);
+        background: var(--sea);
+        color: white;
+        border-radius: 999px;
+        padding: 0.55rem 0.95rem;
+        font: inherit;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      button.secondary,
+      a.button.secondary {
+        background: transparent;
+        color: var(--sea);
+      }
+
+      .note {
+        margin-top: 0.7rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .media {
+        margin-top: 0.9rem;
+      }
+
+      .media img {
+        display: block;
+        width: min(100%, 640px);
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+
+      .toast {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        background: var(--sea-deep);
+        color: white;
+        padding: 0.7rem 0.95rem;
+        border-radius: 10px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: 180ms ease;
+        pointer-events: none;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Lamifor Systems</div>
+        <h1>Marine Certificate Tracker LinkedIn drafts</h1>
+        <p class="lede">
+          Review the first campaign before the Slack bot delivers each draft.
+          Copy a post, attach the image when noted, and publish on LinkedIn.
+        </p>
+        <div class="meta">
+          <div><strong>Channel:</strong> LinkedIn (draft-to-Slack)</div>
+          <div><strong>Cadence:</strong> 10:00 America/Vancouver</div>
+          <div><strong>Product:</strong> Marine Certificate Tracker</div>
+        </div>
+      </section>
+
+      <section class="posts" id="posts"></section>
+    </main>
+
+    <div class="toast" id="toast">Copied</div>
+
+    <script>
+      const posts = [
+        {
+          id: "01-spreadsheet",
+          title: "Replace the spreadsheet",
+          publishOn: "2026-12-03",
+          image: "content/media/mct-post1-replace-spreadsheet.jpg",
+          imageNote: "Attach the image below to the LinkedIn post.",
+          body: `Most vessel certificate systems are still a spreadsheet, a few folders, and hope.
+
+That works until a macro breaks, someone edits the wrong copy, or a renewal date is sitting in a column nobody checked.
+
+Marine Certificate Tracker was built for that exact failure mode: guided certificate entry, automatic expiry tracking, reminders, attached docs, and reports you can generate when survey prep starts — without rebuilding everything by hand.
+
+Built for vessel owners, marine engineers, fleet managers, and technical supers.
+
+iOS and Android: https://lamiforsystems.com/certificate-tracker
+
+#MarineEngineering #ShipManagement #FleetOperations #Maritime`,
+        },
+        {
+          id: "02-workflow",
+          title: "Enter once, track, report",
+          publishOn: "2026-12-05",
+          image: null,
+          imageNote: null,
+          body: `Certificate admin should not depend on who still understands the spreadsheet.
+
+In Marine Certificate Tracker the workflow is simple:
+
+1. Enter the vessel and certificate once
+2. Let the app track expiry, status, and reminders
+3. Generate certificate reports and service packs when you need them
+
+Supporting documents stay with the record. Service-provider details stay with the work. Handover packages exist so a vessel record can move without being rebuilt from scratch.
+
+If your current system is "email me the latest Excel," this is the replacement.
+
+https://lamiforsystems.com/certificate-tracker
+
+#Maritime #TechnicalSuperintendent #VesselOperations`,
+        },
+        {
+          id: "03-privacy",
+          title: "Local records, no tracking",
+          publishOn: "2026-12-09",
+          image: null,
+          imageNote: null,
+          body: `One thing I care about with operational software: it should not create another compliance risk.
+
+Marine Certificate Tracker stores vessel and certificate data locally on the device. No account required. No ads. No tracking. Lamifor Systems does not receive your operational records.
+
+It is an organizational tool for certificate status, reminders, reports, and service packs — with the user still responsible for statutory verification.
+
+If you manage certificates across vessels and are tired of fragile shared files, take a look:
+
+https://lamiforsystems.com/certificate-tracker
+
+#MarineIndustry #ShipOps #Compliance`,
+        },
+      ];
+
+      const toast = document.getElementById("toast");
+      const root = document.getElementById("posts");
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      async function copyText(text) {
+        await navigator.clipboard.writeText(text);
+        showToast("Post copied");
+      }
+
+      for (const post of posts) {
+        const article = document.createElement("article");
+        article.innerHTML = `
+          <header>
+            <h2>${post.title}</h2>
+            <div class="date">${post.publishOn} · America/Vancouver</div>
+          </header>
+          <div class="body"></div>
+          <div class="actions">
+            <button type="button" data-copy>Copy LinkedIn text</button>
+            <a class="button secondary" href="https://lamiforsystems.com/certificate-tracker" target="_blank" rel="noreferrer">Open product page</a>
+          </div>
+          <p class="note">Draft id: ${post.id}</p>
+        `;
+        article.querySelector(".body").textContent = post.body;
+        article.querySelector("[data-copy]").addEventListener("click", () => copyText(post.body));
+
+        if (post.image) {
+          const media = document.createElement("div");
+          media.className = "media";
+          media.innerHTML = `
+            <p class="note">${post.imageNote}</p>
+            <img src="${post.image}" alt="LinkedIn graphic for ${post.title}" />
+            <div class="actions">
+              <a class="button secondary" href="${post.image}" download>Download image</a>
+            </div>
+          `;
+          article.appendChild(media);
+        }
+
+        root.appendChild(article);
+      }
+    </script>
+  </body>
+</html>
